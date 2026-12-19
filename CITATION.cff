@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+title: "mek-rattle-boundary-tester: Post-Assembler Constant-Time and Runtime Boundary Tester"
+message: "If you use mek-rattle-boundary-tester in compiler constant-time audits or runtime boundary evaluations, please cite this software release."
+type: software
+version: "0.1.0"
+date-released: "2026-12-19"
+license: Apache-2.0
+url: "https://mekreflect.com/research/compile-time-and-runtime-boundaries/"
+repository-code: "https://github.com/MEKreflect/mek-rattle-boundary-tester"
+authors:
+  - family-names: Mekic
+    given-names: Haris
+    affiliation: "MEKREFLECT CONSULTANTS DOOEL Skopje"
+    email: "info@mekreflect.com"
+identifiers:
+  - type: url
+    value: "https://mekreflect.com/research/compile-time-and-runtime-boundaries/"
+    description: "Study 05: Compile-Time and Runtime Boundaries"
+  - type: url
+    value: "https://mekreflect.com/research/four-way-post-quantum-wire-interop/"
+    description: "Study 02: Four-Way Post-Quantum Wire Interop"
+  - type: url
+    value: "https://mekreflect.com/research/blackwell-sm120-sass-translation-validation/"
+    description: "Study 03: Blackwell sm_120 SASS Translation Validation"
+  - type: url
+    value: "https://mekreflect.com/assets/MEK-TR-2026-01.pdf"
+    description: "MEK-TR-2026-01 Technical Monograph (29 pp. PDF)"
+keywords:
+  - constant-time
+  - disassembly-audit
+  - arm64-dit
+  - verified-compilers
+  - runtime-boundaries
+  - side-channel-verification
+abstract: "mek-rattle-boundary-tester is a zero-dependency Apache-2.0 Python 3.12 companion tester combining compiled disassembly constant-time lowering checks (otool/objdump/nm) with four deterministic runtime tool-chain boundary probes (RB-01 through RB-04)."
+preferred-citation:
+  type: report
+  title: "MEKreflect Technical Monograph (MEK-TR-2026-01)"
+  authors:
+    - family-names: Mekic
+      given-names: Haris
+      affiliation: "MEKREFLECT CONSULTANTS DOOEL Skopje"
+  institution:
+    name: "MEKREFLECT CONSULTANTS DOOEL Skopje"
+    city: "Skopje"
+    country: "MK"
+  year: 2026
+  month: 12
+  url: "https://mekreflect.com/assets/MEK-TR-2026-01.pdf"
