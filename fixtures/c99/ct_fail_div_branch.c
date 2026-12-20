@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Haris Mekic (MEKREFLECT CONSULTANTS DOOEL Skopje)
+ * Copyright 2026 MEKREFLECT CONSULTANTS DOOEL Skopje
  * SPDX-License-Identifier: Apache-2.0
  *
  * Non-constant-time C99 negative fixture: contains hardware integer division
