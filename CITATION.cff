@@ -5,7 +5,7 @@ type: software
 version: "0.1.0"
 date-released: "2026-12-19"
 license: Apache-2.0
-url: "https://mekreflect.com/research/compile-time-and-runtime-boundaries/"
+url: "https://mekreflect.com/research/"
 repository-code: "https://github.com/MEKreflect/mek-rattle-boundary-tester"
 authors:
   - name: "MEKreflect Engineering Team"
@@ -13,8 +13,8 @@ authors:
     email: "info@mekreflect.com"
 identifiers:
   - type: url
-    value: "https://mekreflect.com/research/compile-time-and-runtime-boundaries/"
-    description: "Study 05: Compile-Time and Runtime Boundaries"
+    value: "https://mekreflect.com/research/#proof-boundaries"
+    description: "MEKreflect Systems Research: Proof Boundaries and Runtime Limits"
   - type: url
     value: "https://mekreflect.com/research/four-way-post-quantum-wire-interop/"
     description: "Study 02: Four-Way Post-Quantum Wire Interop"

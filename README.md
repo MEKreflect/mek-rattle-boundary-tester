@@ -24,7 +24,7 @@ Run `mek-rattle-tester` in CI right after your verified compiler or C99 build st
 - [ReflectBench](https://github.com/MEKreflect/ReflectBench) for deterministic AI agent execution benchmarking
 - [mek-lean-hygiene](https://github.com/MEKreflect/mek-lean-hygiene) for Lean 4 proof-hygiene scanning and multi-kernel checks
 - [mek-mcp-escape-lab](https://github.com/MEKreflect/mek-mcp-escape-lab) for multi-turn MCP agent escape vs deterministic containment testing
-- Research notes on [Compile-Time and Runtime Boundaries](https://mekreflect.com/research/compile-time-and-runtime-boundaries/)
+- Research notes on [MEKreflect Systems Research and Proof Boundaries](https://mekreflect.com/research/#proof-boundaries)
 
 ## 4. How It Runs
 
