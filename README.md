@@ -69,7 +69,7 @@ Wire `check-asm` and `check-c99` into object-level release gates across `-O1`, `
 Tagged releases publish deterministic `git archive` source bundles with SHA-256 digests, keyless Sigstore Cosign signatures, and GitHub SLSA Build Level 2 provenance attestations:
 
 ```sh
-TAG=v1.0.1
+TAG=v1.0.2
 VERSION="${TAG#v}"
 curl -fsSLO "https://github.com/MEKreflect/mek-rattle-boundary-tester/releases/download/${TAG}/mek-rattle-boundary-tester-${VERSION}.tar.gz"
 curl -fsSLO "https://github.com/MEKreflect/mek-rattle-boundary-tester/releases/download/${TAG}/mek-rattle-boundary-tester-${VERSION}.tar.gz.sha256"

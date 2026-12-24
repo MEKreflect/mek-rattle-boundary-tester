@@ -2,8 +2,8 @@ cff-version: 1.2.0
 title: "mek-rattle-boundary-tester: Post-Assembler Constant-Time and Runtime Boundary Tester"
 message: "If you use mek-rattle-boundary-tester in compiler constant-time audits or runtime boundary evaluations, please cite this software release."
 type: software
-version: "1.0.1"
-date-released: "2026-12-20"
+version: "1.0.2"
+date-released: "2026-12-24"
 license: Apache-2.0
 url: "https://mekreflect.com/research/compile-time-and-runtime-boundaries/"
 repository-code: "https://github.com/MEKreflect/mek-rattle-boundary-tester"
