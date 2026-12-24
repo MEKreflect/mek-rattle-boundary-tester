@@ -130,7 +130,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_all = sub.add_parser("run-all", help="Run C99 positive/negative CT fixture checks and all runtime boundary probes")
     _add_opt_flags(p_all)
     p_all.add_argument("--clang", default="clang", help="Clang compiler binary (default: clang)")
-    p_all.add_argument("--require-dit", action="store_true", help="Require ARM64 PSTATE.DIT on positive C99 fixture")
+    p_all.add_argument(
+        "--require-dit",
+        action="store_true",
+        help="Audit fixtures/c99/ct_pass_arm64_dit.c with balanced ARM64 PSTATE.DIT bracketing",
+    )
     p_all.add_argument("--json", action="store_true", help="Emit structured JSON output")
 
     return parser
@@ -190,7 +194,11 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         if args.command == "run-all":
             repo_root = Path(__file__).resolve().parent.parent
-            pass_c = repo_root / "fixtures" / "c99" / "ct_pass.c"
+            pass_c = (
+                repo_root / "fixtures" / "c99" / "ct_pass_arm64_dit.c"
+                if args.require_dit
+                else repo_root / "fixtures" / "c99" / "ct_pass.c"
+            )
             fail_c = repo_root / "fixtures" / "c99" / "ct_fail_div_branch.c"
             pass_res, pass_meta = compile_and_audit_c99(
                 pass_c,

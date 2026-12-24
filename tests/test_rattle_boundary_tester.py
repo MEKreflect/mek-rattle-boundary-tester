@@ -17,7 +17,7 @@ from mek_rattle_tester.binary_ct import audit_disassembly, compile_and_audit_c99
 from mek_rattle_tester.runtime_boundaries import PROBE_IDS, run_all_probes, run_probe  # noqa: E402
 
 
-SYNTHETIC_X86_OBJDUMP_PASS = """
+DISASM_FIXTURE_X86_OBJDUMP_PASS = """
 ct_mod.o:     file format elf64-x86-64
 
 Disassembly of section .text:
@@ -29,7 +29,7 @@ Disassembly of section .text:
    a:   c3                      ret
 """
 
-SYNTHETIC_X86_OBJDUMP_FAIL = """
+DISASM_FIXTURE_X86_OBJDUMP_FAIL = """
 leak_mod.o:     file format elf64-x86-64
 
 Disassembly of section .text:
@@ -47,7 +47,7 @@ Disassembly of section .text:
   18:   e8 00 00 00 00          call   1d <secret_div_branch+0x1d>
 """
 
-SYNTHETIC_ARM64_DIT_PASS = """
+DISASM_FIXTURE_ARM64_DIT_PASS = """
 (__TEXT,__text) section
 _ct_dit_kernel:
 0000000000000000\tmrs\tx8, dit
@@ -59,7 +59,7 @@ _ct_dit_kernel:
 0000000000000018\tret
 """
 
-SYNTHETIC_ARM64_ALIAS_AND_FP_FAIL = """
+DISASM_FIXTURE_ARM64_ALIAS_AND_FP_FAIL = """
 (__TEXT,__text) section
 _bad_vec:
 0000000000000000\tsub\tx8, x1, x0
@@ -112,14 +112,14 @@ class BinaryConstantTimeTests(unittest.TestCase):
         self.assertGreaterEqual(fail_res.counts["div"], 2)
         self.assertGreaterEqual(fail_res.counts["branch"], 1)
 
-    def test_synthetic_x86_objdump_pass_and_fail(self) -> None:
-        pass_res = audit_disassembly(SYNTHETIC_X86_OBJDUMP_PASS)
+    def test_disasm_fixture_x86_objdump_pass_and_fail(self) -> None:
+        pass_res = audit_disassembly(DISASM_FIXTURE_X86_OBJDUMP_PASS)
         self.assertEqual(pass_res.arch, "x86_64")
         self.assertEqual(pass_res.disasm_format, "objdump")
         self.assertTrue(pass_res.passed, pass_res.findings)
 
         fail_res = audit_disassembly(
-            SYNTHETIC_X86_OBJDUMP_FAIL,
+            DISASM_FIXTURE_X86_OBJDUMP_FAIL,
             external_symbols=["sqrt", "__stack_chk_fail"],
         )
         self.assertEqual(fail_res.arch, "x86_64")
@@ -131,7 +131,7 @@ class BinaryConstantTimeTests(unittest.TestCase):
         self.assertEqual(fail_res.counts["stack_spill_alert"], 1)
 
     def test_arm64_dit_requirement_and_alias_fp_detection(self) -> None:
-        dit_ok = audit_disassembly(SYNTHETIC_ARM64_DIT_PASS, require_dit=True)
+        dit_ok = audit_disassembly(DISASM_FIXTURE_ARM64_DIT_PASS, require_dit=True)
         self.assertTrue(dit_ok.passed, dit_ok.findings)
         self.assertEqual(dit_ok.dit_msr_count, 2)
 
@@ -143,7 +143,7 @@ class BinaryConstantTimeTests(unittest.TestCase):
         self.assertFalse(dit_missing.passed)
         self.assertEqual(dit_missing.counts["dit_missing"], 1)
 
-        bad_vec = audit_disassembly(SYNTHETIC_ARM64_ALIAS_AND_FP_FAIL, external_symbols=["_expf"])
+        bad_vec = audit_disassembly(DISASM_FIXTURE_ARM64_ALIAS_AND_FP_FAIL, external_symbols=["_expf"])
         self.assertFalse(bad_vec.passed)
         self.assertEqual(bad_vec.counts["alias_check"], 1)
         self.assertEqual(bad_vec.counts["fp"], 2)
@@ -204,6 +204,13 @@ class CliIntegrationTests(unittest.TestCase):
         all_data = json.loads(r_all.stdout)
         self.assertTrue(all_data["all_passed"])
         self.assertTrue(all_data["ct_fail_negative_control"]["caught"])
+
+        if os.uname().machine.lower() in {"arm64", "aarch64"}:
+            r_dit = self._run_cli("run-all", "--require-dit", "--json")
+            self.assertEqual(r_dit.returncode, 0, r_dit.stdout + r_dit.stderr)
+            dit_data = json.loads(r_dit.stdout)
+            self.assertTrue(dit_data["all_passed"])
+            self.assertGreaterEqual(dit_data["ct_pass"]["audit"]["dit_msr_count"], 2)
 
         r_err = self._run_cli("check-c99", str(REPO_ROOT / "fixtures" / "c99" / "missing_file.c"))
         self.assertEqual(r_err.returncode, 1)
